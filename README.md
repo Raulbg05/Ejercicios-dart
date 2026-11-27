@@ -7,7 +7,7 @@
 ![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart&logoColor=white)
 ![Curso](https://img.shields.io/badge/Curso-2026%2F2027-success)
 ![Centro](https://img.shields.io/badge/IES-Playamar-orange)
-![Relaciones](https://img.shields.io/badge/Relaciones-2%20de%204-blue)
+![Relaciones](https://img.shields.io/badge/Relaciones-3%20de%204-blue)
 
 </div>
 
@@ -30,7 +30,7 @@ Los ejercicios se organizan en relaciones que se suben semanalmente. Este README
 |----------|------------------|-------|--------|
 | [Relación 1](#-relación-1) | 13 de noviembre | Fundamentos del lenguaje | ✅ Entregada |
 | [Relación 2](#-relación-2) | 20 de noviembre | Funciones, recursividad y librerías | ✅ Entregada |
-| Relación 3 | 27 de noviembre | — | ⏳ Pendiente |
+| [Relación 3](#-relación-3) | 27 de noviembre | Entrada por consola, strings, validaciones y colecciones | ✅ Entregada |
 | Relación 4 | 4 de diciembre | — | ⏳ Pendiente |
 
 ## 📁 Estructura
@@ -39,6 +39,7 @@ Los ejercicios se organizan en relaciones que se suben semanalmente. Este README
 .
 ├── relacion1/    # Ejercicios 1 a 20
 ├── relacion2/    # Ejercicios 1 a 20 + lib_temperaturas.dart
+├── relacion3/    # Ejercicios 1 a 15 + validaciones.dart
 └── README.md
 ```
 
@@ -80,8 +81,8 @@ Funciones en profundidad (parámetros con nombre, opcionales y valores por defec
 
 | Nº | Fichero | Descripción | Conceptos |
 |----|---------|-------------|-----------|
-| 1 | `1fecha.dart` | Muestra la fecha actual | función sin parámetros que devuelva fecha y hora actuales` |
-| 2 | `2fecha.dart` | Muestra una fecha con el año cambiada según lo que quiera el usuario | parámetros con int que sustituyen el año, sumando o restando la cantidad otorgada` |
+| 1 | `1fecha.dart` | Muestra la fecha actual | función sin parámetros que devuelve fecha y hora actuales |
+| 2 | `2fecha.dart` | Muestra una fecha con el año cambiado según lo que quiera el usuario | parámetro `int` que se suma o resta al año |
 | 3 | `3.dart` | Muestra un empleado con nombre e id, con valores por defecto si no se indican | parámetros con nombre, valores por defecto |
 | 4 | `4.dart` | Muestra un empleado con apellidos opcionales | parámetro posicional opcional, `String?` |
 | 5 | `5.dart` | Devuelve la fecha y hora actual desplazada un número de horas | `DateTime`, `Duration` |
@@ -118,6 +119,42 @@ Funciones en profundidad (parámetros con nombre, opcionales y valores por defec
 
 ---
 
+## 🧩 Relación 3
+
+Funciones (2ª parte): validación de la entrada por consola con `try-catch`, librería `dart:core` (`String`, `RegExp`, `List`, `Map`, `Uri`) y creación de una librería propia de validaciones.
+
+### Entrada por consola y Strings
+
+| Nº | Fichero | Descripción | Conceptos |
+|----|---------|-------------|-----------|
+| 1 | `1.dart` | Suma de los *n* primeros naturales pidiendo *n* por consola y controlando entradas no válidas | `dart:io`, `stdin`, `int.parse`, `try / catch` |
+| 2 | `2.dart` | Juego "adivina un número entre 1 y 100" con pistas y recuento de intentos | `Random`, `while`, `try / catch` |
+| 3 | `3.dart` | Detecta si una frase está en mayúsculas, minúsculas o mezclada; ejemplo de String multilínea | `toUpperCase`, `toLowerCase`, `'''` |
+| 4 | `4.dart` | Concatenación de un String con datos de cada tipo mediante `+` y `toString()` | `toString`, `List`, `Map`, `Set`, `enum` |
+| 5 | `5.dart` | Conversión de Strings a otros tipos con `parse()` y formato de un `double` | `parse`, `split`, `byName`, `toStringAsFixed` |
+| 6 | `6.dart` | Frase con las palabras al revés, con los caracteres al revés y comprobación de palíndromo | `split`, `reversed`, `join` |
+| 7 | `7.dart` | Búsqueda de una subcadena en una frase: primera y última posición | `contains`, `indexOf`, `lastIndexOf` |
+
+### Validaciones con expresiones regulares
+
+| Nº | Fichero | Descripción | Conceptos |
+|----|---------|-------------|-----------|
+| 8 | `8.dart` | Función que valida un color RGB | `RegExp`, `hasMatch` |
+| 9 | `9.dart` | Función que valida una URL | `RegExp` |
+| 10 | `10.dart` | Función que valida un correo electrónico | `RegExp` |
+| 11 | `11.dart` | Función que valida un DNI español comprobando la letra | `RegExp`, `%` |
+| 12 | `12.dart` + `validaciones.dart` | Librería con las funciones de validación y programa que la importa | `import`, librerías propias |
+
+### Colecciones y URIs
+
+| Nº | Fichero | Descripción | Conceptos |
+|----|---------|-------------|-----------|
+| 13 | `13.dart` | Menú para gestionar una lista de colores sin permitir duplicados | `List`, `switch`, `contains`, `indexOf` |
+| 14 | `14.dart` | Menú para gestionar un grupo de WhatsApp | `Map`, `containsKey`, `remove`, `forEach` |
+| 15 | `15.dart` | Análisis, decodificación y construcción de URIs | `Uri.parse`, `Uri.decodeFull`, `queryParameters` |
+
+---
+
 ## ▶️ Cómo ejecutar los ejercicios
 
 1. Instalar el [SDK de Dart](https://dart.dev/get-started) y comprobar la instalación:
@@ -136,12 +173,19 @@ Funciones en profundidad (parámetros con nombre, opcionales y valores por defec
 3. Ejecutar un ejercicio:
 
    ```bash
-   dart run relacion2/13.dart
+   dart run relacion3/13.dart
    ```
 
-> 💡 El ejercicio 20 importa `lib_temperaturas.dart`, por lo que ambos ficheros deben estar en la misma carpeta.
+> 💡 Los ejercicios 20 de la relación 2 y 12 de la relación 3 importan una librería propia (`lib_temperaturas.dart` y `validaciones.dart`), por lo que ambos ficheros deben estar en la misma carpeta.
+
+> 💡 Los ejercicios que leen datos por consola (`stdin`) deben ejecutarse en una terminal, no en la consola de depuración.
 
 ## 🗓️ Próximas actualizaciones
+
+Este README se actualizará cada semana con la información de la siguiente relación de ejercicios:
+
+- [x] Relación 3 · 27 de noviembre
+- [ ] Relación 4 · 4 de diciembre
 
 Este README se actualizará cada semana con la información de la siguiente relación de ejercicios:
 
